@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>תפקידי השחקנים</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-800 min-h-screen antialiased md:py-8">
+    <div class="max-w-md mx-auto bg-[#F8FAFC] min-h-screen md:min-h-[850px] md:rounded-3xl md:shadow-2xl flex flex-col relative overflow-hidden pb-8">
+        <header class="bg-[#1A202C] text-white h-16 sticky top-0 z-50 flex items-center justify-center shadow-md border-b border-slate-800">
+            <a href="index.html" class="absolute left-5 text-[#0D9488] text-base font-semibold flex items-center gap-1.5 no-underline">
+                <span class="text-lg leading-none">❮</span> חזור
+            </a>
+            <h1 class="text-xl font-bold text-center tracking-wide">תפקידי השחקנים</h1>
+        </header>
+        <main class="p-5 space-y-5 flex-1 overflow-y-auto">
+            <div class="text-right space-y-0.5 mb-2">
+                <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">תפקידי השחקנים ועמדות (1-5)</h2>
+                <p class="text-sm text-slate-500 font-medium">חלוקת אחריות ודרישות במערך המודרני</p>
+            </div>
+            <div id="roles-container" class="space-y-4 pb-10"></div>
+        </main>
+    </div>
+    <script>
+        const ROLES_DATA = [
+            { id: 1, color: '#EA580C', title: 'רכז (Point Guard - PG)', desc: 'מנהל המשחק הראשי ומוביל הכדור. תפקידו לקרוא את הגנת היריב, לתרגם את הוראות המאמן למהלכים, לחלק אסיסטים ולשלוט בקצב המשחק.' },
+            { id: 2, color: '#10B981', title: 'קלעי (Shooting Guard - SG)', desc: 'הסקורר המרכזי של הקו האחורי. מתמחה בקליעה מחוץ לקשת (שלשות), חיתוך מהיר ללא כדור דרך חסימות ויצירת איום בחדירה.' },
+            { id: 3, color: '#10B981', title: 'סמול פורוורד (Small Forward - SF)', desc: 'השחקן הורסטילי ביותר (Wing). משלב כוח פיזי ומהירות, מסוגל לחדור באגרסיביות לטבעת וגם לקלוע מבחוץ. עוזר בריבאונד.' },
+            { id: 4, color: '#3B82F6', title: 'פאוור פורוורד (Power Forward - PF)', desc: 'הגבוה הנייד. משחק קרוב לסל אך בעל יכולת לצאת החוצה כדי לרווח את המגרש (Stretch 4). אחראי על הצבת חסימות וריבאונד.' },
+            { id: 5, color: '#3B82F6', title: 'סנטר (Center - C)', desc: 'העוגן ההגנתי של הקבוצה בצבע (Rim Protector). מציב חסימות מאסיביות (Pick & Roll), נע בצבע ומסיים חזק מתחת לסל וב-Dunker Spot.' }
+        ];
+
+        const container = document.getElementById('roles-container');
+        ROLES_DATA.forEach(role => {
+            const card = document.createElement('div');
+            card.className = "bg-white border border-[#E2E8F0] rounded-2xl p-5 text-right shadow-sm flex items-start gap-4";
+            card.style.flexDirection = "row-reverse"; // הבטחת מיקום העיגול בימין
+            
+            card.innerHTML = `
+                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-base shrink-0 shadow-sm" style="background-color: ${role.color}; line-height: 1; min-width: 36px; min-height: 36px;">${role.id}</div>
+                <div class="flex-1 space-y-1">
+                    <h3 class="text-base font-black text-[#1E3A8A] tracking-wide">${role.title}</h3>
+                    <p class="text-[#475569] text-sm leading-relaxed font-medium">${role.desc}</p>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

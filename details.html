@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>פרטי מהלך</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-800 min-h-screen antialiased md:py-8">
+    <div class="max-w-md mx-auto bg-[#F8FAFC] min-h-screen md:min-h-[850px] md:rounded-3xl md:shadow-2xl flex flex-col relative overflow-hidden pb-8">
+        
+        <header class="bg-[#1A202C] text-white h-16 sticky top-0 z-50 flex items-center justify-center shadow-md border-b border-slate-800">
+            <button onclick="window.history.back()" class="absolute left-5 text-[#0D9488] text-base font-semibold flex items-center gap-1.5 active:scale-[0.98]">
+                <span class="text-lg leading-none">❮</span> חזור
+            </button>
+            <h1 id="header-title" class="text-xl font-bold text-center tracking-wide">פרטי מהלך</h1>
+        </header>
+
+        <main id="details-main" class="p-5 space-y-5 flex-1 overflow-y-auto">
+            <h2 id="details-title" class="text-2xl font-black text-[#0F172A] text-right tracking-tight"></h2>
+            
+            <div id="details-tags" class="flex flex-wrap gap-2 justify-start mb-2"></div>
+            
+            <div id="dynamic-content" class="space-y-5">
+                </div>
+        </main>
+    </div>
+
+    <script>
+        // בסיס הנתונים המתוקן המבוסס על קבצי ה-TSX שצורפו
+        const PLAYBOOK_DATA = {
+            // === עקרונות בסיס (Category: Fundamentals) ===
+            'f1': {
+                title: "ריווח מגרש (Spacing)",
+                category: "fundamentals",
+                tags: ["מושג", "בסיס", "ריווח"],
+                isCustomSpacing: true,
+                sections: [
+                    { 
+                        subtitle: "פוזיציה 1: עמדת מוצא (Horns Alignment)", 
+                        text: "שחקן 1 במרכז, 2 ו-3 בפינות, 4 ו-5 במרפקים (Elbows). האמצע פנוי לחלוטין לחדירה. זוהי נקודת המוצא.", 
+                        svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="105" y="30" width="90" height="110" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><path d="M 30 30 L 30 70 A 120 120 0 0 1 270 70 L 270 30" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><line x1="125" y1="30" x2="175" y2="30" stroke="#FFFFFF" stroke-width="3" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g><circle cx="150" cy="200" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="150" y="200" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><g><circle cx="105" cy="130" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="105" y="130" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><g><circle cx="195" cy="130" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="195" y="130" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g><g><circle cx="275" cy="50" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="275" y="50" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><g><circle cx="25" cy="50" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="25" y="50" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><line x1="115" y1="155" x2="145" y2="165" stroke="#EF4444" stroke-width="4" stroke-linecap="round" /><path d="M 140 185 Q 110 150 150 80" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 143 85 L 150 80 L 155 88" stroke="#FFFFFF" stroke-width="3" fill="none" /></svg>`
+                    },
+                    { 
+                        subtitle: "פוזיציה 2: תנועה עם הכדור (Ball Swing)", 
+                        text: "כדור עובר ל-3 באגף שמאל. שחקן 5 מתייצב ב'דאנקר ספוט' (Dunker Spot) בצד החלש כדי להמתין למסירה.", 
+                        svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="105" y="30" width="90" height="110" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g><circle cx="40" cy="110" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="40" y="110" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><g><circle cx="150" cy="190" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="150" y="190" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><g><circle cx="260" cy="110" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="260" y="110" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><g><circle cx="95" cy="65" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="95" y="65" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><g><circle cx="180" cy="48" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="180" y="48" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g></svg>`
+                    },
+                    { 
+                        subtitle: "פוזיציה 3: חדירה ומסירה (Drive & Kick)", 
+                        text: "שחקן 3 חודר פנימה. ההגנה מתכווצת. שחקן 2 בפינה מבצע תנועה (Lift) כדי לפתוח קו מסירה נקי.", 
+                        svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="105" y="30" width="90" height="110" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g><circle cx="105" cy="115" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="105" y="115" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><g><circle cx="95" cy="170" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="95" y="170" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><g><circle cx="190" cy="180" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="190" y="180" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><g><circle cx="95" cy="65" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="95" y="65" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><g><circle cx="180" cy="48" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="180" y="48" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g></svg>`
+                    }
+                ]
+            },
+            'f2': {
+                title: "הגנת מעבר (Transition Defense)",
+                category: "fundamentals",
+                tags: ["בסיס", "הגנה", "חזרה להגנה", "حוק 3-2"],
+                description: "חוק ה-3-2 למניעת סלים קלים: בזמן זריקה שלנו, 3 שחקנים הולכים לריבאונד התקפה, ו-2 הגארדים טסים מיד בספרינט חזרה להגן על הצבע שלנו.",
+                svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="105" y="30" width="90" height="110" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g><circle cx="110" cy="60" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="110" y="60" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g><g><circle cx="190" cy="60" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="190" y="60" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><g><circle cx="150" cy="80" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="150" y="80" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><g><circle cx="80" cy="160" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="80" y="160" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><g><circle cx="220" cy="160" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="220" y="160" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><path d="M 80 175 L 80 230" stroke="#EF4444" stroke-width="3" fill="none"/><path d="M 75 220 L 80 230 L 85 220" stroke="#EF4444" stroke-width="3" fill="none"/><path d="M 220 175 L 220 230" stroke="#EF4444" stroke-width="3" fill="none"/><path d="M 215 220 L 220 230 L 225 220" stroke="#EF4444" stroke-width="3" fill="none"/></svg>`
+            },
+            'f4': {
+                title: "עקרון הבוקס-אאוט (Box Out)",
+                category: "fundamentals",
+                tags: ["בסיס", "ריבאונד", "הגנה", "מגע"],
+                description: "לא קופצים ישר לכדור! ברגע שנזרקה זריקה: יוצרים מגע גוף לפנים, מסתובבים אליו עם הגב והישבן כדי לחסום אותו.",
+                svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><path d="M 30 30 A 120 120 0 0 0 270 30" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g opacity="0.6"><circle cx="110" cy="100" r="12" fill="none" stroke="#EF4444" stroke-width="2"/><text x="110" y="100" fill="#EF4444" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">X</text></g><g><circle cx="110" cy="80" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="110" y="80" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><line x1="100" y1="92" x2="120" y2="92" stroke="#FFFFFF" stroke-width="3"/><g opacity="0.6"><circle cx="190" cy="100" r="12" fill="none" stroke="#EF4444" stroke-width="2"/><text x="190" y="100" fill="#EF4444" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">X</text></g><g><circle cx="190" cy="80" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="190" y="80" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g><line x1="180" y1="92" x2="200" y2="92" stroke="#FFFFFF" stroke-width="3"/></svg>`
+            },
+
+            // === ספריית מהלכים (Category: Plays) ===
+            'p1': {
+                title: 'Horns (קרניים)',
+                category: "plays",
+                tags: ['פיק אנד רול', 'אמצע פנוי', 'התקפה מסודרת', 'בידוד'],
+                description: 'Horns Alignment – שחקן 1 בטופ, הגבוהים ב-Elbows, הגארדים בפינות. הצבע פנוי לחדירה של הרכז.',
+                steps: [
+                    "עמדת מוצא – מבנה קרניים (Horns)",
+                    "שחקן 4 מציב חסימה (קו אדום) על המגן של הרכז.",
+                    "שחקן 1 מנצל את החסימה וחודר בחדות (חץ לבן) אל תוך הצבע.",
+                    "מסירה לפינה – קריאת מצב ומסירה לקלעי הפנוי בפינה אם שומר העזר מגיע."
+                ],
+                svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="105" y="30" width="90" height="110" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><path d="M 105 140 A 45 45 0 0 0 195 140" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><path d="M 30 30 L 30 70 A 120 120 0 0 1 270 70 L 270 30" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><line x1="125" y1="30" x2="175" y2="30" stroke="#FFFFFF" stroke-width="3" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g><circle cx="150" cy="200" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="150" y="200" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><g><circle cx="105" cy="130" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="105" y="130" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><g><circle cx="195" cy="130" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="195" y="130" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g><g><circle cx="275" cy="50" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="275" y="50" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><g><circle cx="25" cy="50" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="25" y="50" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><line x1="115" y1="155" x2="145" y2="165" stroke="#EF4444" stroke-width="4" stroke-linecap="round" /><path d="M 140 185 Q 110 150 150 80" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 143 85 L 150 80 L 155 88" stroke="#FFFFFF" stroke-width="3" fill="none" /></svg>`
+            },
+            'p2': {
+                title: 'Cross Screen (חסימת רוחב)',
+                category: "plays",
+                tags: ['התקפה', 'חסימה', 'סנטר', 'לייאפ'],
+                description: 'שימוש בגבוה אחד כדי לחסום לשומר של הגבוה השני, וליצור מצב קליעה נוח ומהיר מתחת לסל.',
+                steps: [
+                    "עמדת מוצא – 1 בטופ, 4 ו-5 נמוך.",
+                    "מסירה לכנף ושחרון – 1 מוסר ל-2 וחורץ.",
+                    "4 חותך לרוחב הצבע ומציב חסימה חזקה (קו אדום) על שומר של 5.",
+                    "5 חותך וחודר – 5 חותך פנימה לחסימה וקבל ליי-אפ נוח."
+                ],
+                svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="105" y="30" width="90" height="110" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><path d="M 105 140 A 45 45 0 0 0 195 140" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><path d="M 30 30 L 30 70 A 120 120 0 0 1 270 70 L 270 30" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><line x1="125" y1="30" x2="175" y2="30" stroke="#FFFFFF" stroke-width="3" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g><circle cx="150" cy="200" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="150" y="200" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><g><circle cx="260" cy="110" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="260" y="110" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><g><circle cx="130" cy="90" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="130" y="90" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><g><circle cx="180" cy="80" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="180" y="80" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g><g opacity="0.6"><circle cx="180" cy="80" r="12" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="3,3"/><text x="180" y="80" fill="#EF4444" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">X</text></g><line x1="115" y1="75" x2="115" y2="105" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><path d="M 102 90 Q 135 125 168 85" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M 163 88 L 168 85 L 163 81" stroke="#FFFFFF" stroke-width="2.5" fill="none"/><line x1="250" y1="105" x2="190" y2="85" stroke="#F97316" stroke-width="2" stroke-dasharray="4,4"/><path d="M 197 88 L 190 85 L 193 81" stroke="#F97316" stroke-width="2" fill="none"/></svg>`
+            },
+            'p3': {
+                title: 'פינוי קלעי (Pin-Down)',
+                category: "plays",
+                tags: ['פינוי קלעי', 'חסימה', 'Pin-Down', 'שלשה'],
+                description: 'תרגיל קלאסי לפינוי הקלעי הטוב ביותר לזריקה חופשית מהכנף. מבוסס על חסימה הפוכה.',
+                steps: [
+                    "הקלעי (2) עומד קרוב ל-Low Post ומתכונן לחתוך.",
+                    "הגבוה (5) יורד לחסימה (קו אדום) על שומר של הקלעי.",
+                    "הקלעי (2) חותך חזק כלפי מעלה ויוצא לקשת.",
+                    "מסירה ושלשה חופשית – שחקן 1 מוסר ל-2 לזריקה פנויה."
+                ],
+                svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><path d="M 30 30 A 120 120 0 0 0 270 30" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g><circle cx="40" cy="130" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="40" y="130" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><g><circle cx="50" cy="60" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="50" y="60" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><g><circle cx="150" cy="200" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="150" y="200" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><g><circle cx="210" cy="55" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="210" y="55" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><g opacity="0.4"><circle cx="195" cy="140" r="12" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="3,3"/><g transform="translate(195,140) rotate(0)"><path d="M 0 0 L 0 -15" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="3,3"/><path d="M -4 -11 L 0 -15 L 4 -11" stroke="#3B82F6" stroke-width="1.5" fill="none"/></g></g><g><circle cx="195" cy="95" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="195" y="95" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g><line x1="180" y1="80" x2="210" y2="80" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><path d="M 225 60 Q 255 100 240 145" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 243 138 L 240 145 L 235 139" stroke="#FFFFFF" stroke-width="3" fill="none"/><line x1="165" y1="190" x2="230" y2="155" stroke="#F97316" stroke-width="2" stroke-dasharray="4,4"/><path d="M 223 158 L 230 155 L 227 162" stroke="#F97316" stroke-width="2" fill="none"/></svg>`
+            },
+            't2': {
+                title: 'הוצאת חוץ מתחת לסל (BLOB)',
+                category: "plays",
+                tags: ['BLOB', 'מתחת לסל', 'קופסה', 'לייאפ'],
+                description: 'מבנה קופסה (Box Set) המנצל חסימה רוחבית בצבע כדי לשחרר את הסנטר לליי-אפ.',
+                steps: [
+                    "מבנה קופסה – 3 מוציא כדור בקו הבסיס.",
+                    "4 מציב חסימה אנכית (קו אדום) על מגן של 5.",
+                    "5 חותך ומוציא פנימה לקבל ליי-אפ.",
+                    "3 מוסר מסירת אסיסט ישירות מתחת לטבעת."
+                ],
+                svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="105" y="30" width="90" height="110" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><path d="M 30 30 A 120 120 0 0 0 270 30" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><line x1="125" y1="30" x2="175" y2="30" stroke="#FFFFFF" stroke-width="3" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><g><circle cx="210" cy="18" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="210" y="18" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><g><circle cx="115" cy="180" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="115" y="180" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><g><circle cx="185" cy="180" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="185" y="180" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><g><circle cx="145" cy="95" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="145" y="95" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><line x1="158" y1="85" x2="158" y2="105" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/><g opacity="0.4"><circle cx="185" cy="95" r="12" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="3,3"/><g transform="translate(185,95) rotate(-90)"><path d="M 0 0 L 0 -15" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="3,3"/><path d="M -4 -11 L 0 -15 L 4 -11" stroke="#3B82F6" stroke-width="1.5" fill="none"/></g></g><g><circle cx="95" cy="95" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="95" y="95" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g><path d="M 170 95 Q 140 120 112 98" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M 118 97 L 112 98 L 115 105" stroke="#FFFFFF" stroke-width="2.5" fill="none"/><line x1="200" y1="25" x2="108" y2="88" stroke="#F97316" stroke-width="2" stroke-dasharray="4,4"/><path d="M 115 84 L 108 88 L 113 94" stroke="#F97316" stroke-width="2" fill="none"/></svg>`
+            },
+            't3': {
+                title: 'הוצאת חוץ מהצד (SLOB)',
+                category: "plays",
+                tags: ['הוצאת חוץ', 'SLOB', 'רוכסן'],
+                description: 'Zipper Cut – הכנסת כדור למגרש דרך חסימת רוכסן, עם אופציה לחדירה מיידית.',
+                steps: [
+                    "עמדת מוצא – 3 מוציא כדור בקו האורך.",
+                    "5 מציב חסימת רוכסן (קו אדום) עבור שחקן 1 (הרכז).",
+                    "שחקן 1 חותך כלפי מעלה מסביב לחסימה ומקבל את המסירה.",
+                    "מיד לאחר החסימה, שחקן 5 מתגלגל וחודר פנימה לטבעת."
+                ],
+                svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="105" y="30" width="90" height="110" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><path d="M 105 140 A 45 45 0 0 0 195 140" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><path d="M 30 30 L 30 70 A 120 120 0 0 1 270 70 L 270 30" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" /><line x1="125" y1="30" x2="175" y2="30" stroke="#FFFFFF" stroke-width="3" /><circle cx="150" cy="40" r="7" stroke="#F97316" stroke-width="2" fill="none" /><line x1="280" y1="0" x2="280" y2="240" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-dasharray="10,5"/><g><circle cx="295" cy="120" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="295" y="120" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><g><circle cx="40" cy="160" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="40" y="160" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><g><circle cx="40" cy="70" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="2" /><text x="40" y="70" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><circle cx="165" cy="70" r="12" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="3,3" opacity="0.6"/><g transform="translate(165,70) rotate(-90)"><path d="M 0 0 L 0 -15" stroke="#F97316" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.6"/><path d="M -4 -11 L 0 -15 L 4 -11" stroke="#F97316" stroke-width="1.5" fill="none" opacity="0.6"/></g><g><circle cx="165" cy="125" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" /><text x="165" y="125" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text></g><line x1="150" y1="108" x2="180" y2="108" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><path d="M 165 85 L 165 175" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 160 167 L 165 175 L 170 167" stroke="#FFFFFF" stroke-width="3" fill="none"/><g><circle cx="165" cy="190" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="2" /><text x="165" y="190" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><line x1="280" y1="125" x2="180" y2="185" stroke="#F97316" stroke-width="2" stroke-dasharray="4,4"/><path d="M 188 180 L 180 185 L 188 188" stroke="#F97316" stroke-width="2" fill="none"/><path d="M 165 110 Q 140 80 150 55" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4,4" fill="none" stroke-linecap="round"/><path d="M 144 62 L 150 55 L 155 60" stroke="#3B82F6" stroke-width="2" fill="none"/></svg>`
+            },
+            'f3': {
+                title: 'התקפה מתפרצת (Fast Break)',
+                category: "plays",
+                tags: ['מתפרצת', 'מסלולים', 'לייאפ'],
+                description: 'ריצה מהירה קדימה, מיד לאחר השגת הריבאונד, תוך פריסה רחבה על המגרש.',
+                steps: [
+                    "שחקן 5 מאבטח את הריבאונד.",
+                    "שחקן 1 (הרכז) פותח מסלול (Outlet Pass) באגף.",
+                    "שחקנים 2 ו-3 רצים במהירות במסלולים הצידיים.",
+                    "שחקן 4 (טריילר) בריצה מאחור.",
+                    "מוביל כדור מחפש מסירה פנויה מסירה פנויה."
+                ],
+                svg: `<svg height="100%" width="100%" viewBox="0 0 300 240"><rect width="300" height="240" fill="#1E293B" /><line x1="10" y1="120" x2="290" y2="120" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/><circle cx="150" cy="120" r="25" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" fill="none"/><g><circle cx="150" cy="205" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.5" /><text x="150" y="205" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">5</text><circle cx="162" cy="198" r="4" fill="#F97316" stroke="#FFFFFF" stroke-width="1" /></g><g><circle cx="60" cy="140" r="12" fill="#F97316" stroke="#FFFFFF" stroke-width="1.5" /><text x="60" y="140" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">1</text></g><line x1="138" y1="195" x2="68" y2="152" stroke="#F97316" stroke-width="2" stroke-dasharray="4,4"/><path d="M 76 158 L 68 152 L 78 148" stroke="#F97316" stroke-width="2" fill="none"/><path d="M 60 122 Q 75 95 110 85" stroke="#F97316" stroke-width="2" stroke-dasharray="4,4" fill="none"/><path d="M 102 88 L 110 85 L 105 93" stroke="#F97316" stroke-width="2" fill="none"/><g><circle cx="260" cy="60" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" /><text x="260" y="60" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">2</text></g><path d="M 230 180 Q 260 140 260 85" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5,5" fill="none"/><path d="M 255 93 L 260 85 L 265 93" stroke="#FFFFFF" stroke-width="2" fill="none"/><g><circle cx="40" cy="60" r="12" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" /><text x="40" y="60" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">3</text></g><path d="M 70 180 Q 40 140 40 85" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5,5" fill="none"/><path d="M 35 93 L 40 85 L 45 93" stroke="#FFFFFF" stroke-width="2" fill="none"/><g><circle cx="150" cy="140" r="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.5" /><text x="150" y="140" fill="white" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="central">4</text></g><line x1="150" y1="185" x2="150" y2="158" stroke="#FFFFFF" stroke-width="2"/><path d="M 145 165 L 150 158 L 155 165" stroke="#FFFFFF" stroke-width="2" fill="none"/></svg>`
+            }
+        };
+
+        // פונקציית עזר להוצאת ה-ID מה-URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const playId = urlParams.get('id');
+        const item = PLAYBOOK_DATA[playId];
+
+        // טעינת הנתונים למסך
+        if (item) {
+            // עדכון הכותרת והתגיות
+            document.getElementById('header-title').innerText = item.category === 'fundamentals' ? 'עקרונות בסיס' : 'פרטי מהלך';
+            document.getElementById('details-title').innerText = item.title;
+            document.getElementById('details-tags').innerHTML = item.tags.map(t => `<span class="bg-[#E2E8F0] text-[#334155] text-xs font-bold px-3 py-1.5 rounded-lg">${t}</span>`).join('');
+
+            const contentContainer = document.getElementById('dynamic-content');
+
+            // --- רינדור מסך ריווח מגרש (עם ריבוי איורים) ---
+            if (item.isCustomSpacing) {
+                contentContainer.innerHTML = ''; // ניקוי תוכן קיים
+                item.sections.forEach((sec, idx) => {
+                    const secDiv = document.createElement('div');
+                    secDiv.className = `space-y-4 ${idx !== 0 ? 'pt-2' : ''}`;
+                    secDiv.innerHTML = `
+                        <div class="bg-white rounded-2xl p-5 border border-[#E2E8F0] text-right shadow-sm relative">
+                            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-12 ${idx % 2 === 0 ? 'bg-orange-500' : 'bg-teal-600'} rounded-l-full"></div>
+                            <h3 class="${idx % 2 === 0 ? 'text-orange-950' : 'text-teal-950'} font-bold text-lg pb-2 border-b border-slate-100 tracking-tight">${sec.subtitle}</h3>
+                            <p class="text-[#475569] text-base leading-relaxed mt-3">${sec.text}</p>
+                        </div>
+                        <div class="w-full aspect-[4/3] bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-700 shadow-xl mb-4 relative">
+                            ${sec.svg}
+                            <title class="sr-only">${sec.subtitle}</title>
+                        </div>
+                    `;
+                    contentContainer.appendChild(secDiv);
+                });
+            } 
+            // --- רינדור מסך סטנדרטי (איור אחד + הסבר + שלבים) ---
+            else {
+                let stepsHtml = '';
+                if (item.steps && item.steps.length > 0) {
+                    // יצירת שלבי הביצוע עם מספור ממורכז בימין
+                    item.steps.forEach((step, idx) => {
+                        stepsHtml += `
+                            <div class="flex flex-row items-start gap-4 text-right w-full">
+                                <div class="w-8 h-8 rounded-full bg-[#EA580C] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-md" style="line-height: 1; min-width: 32px; min-height: 32px;">
+                                    <span style="display: block; width: 100%; text-align: center;">${idx + 1}</span>
+                                </div>
+                                <div class="flex-1 text-right text-[#334155] text-base leading-relaxed pt-0.5">${step}</div>
+                            </div>
+                        `;
+                    });
+                }
+
+                // בניית מבנה המסך
+                contentContainer.innerHTML = `
+                    <div class="w-full aspect-[4/3] bg-[#1E293B] rounded-2xl overflow-hidden border border-slate-700 shadow-xl mb-1 relative">
+                        ${item.svg}
+                        <title class="sr-only">${item.title}</title>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-[#E2E8F0] text-right shadow-sm">
+                        <h3 class="text-[#1E3A8A] font-bold border-b border-slate-100 pb-2.5 text-base">מטרה טקטית</h3>
+                        <p class="text-[#475569] text-base leading-relaxed mt-3">${item.description}</p>
+                    </div>
+
+                    ${stepsHtml ? `
+                    <div id="details-steps-container" class="bg-white rounded-2xl p-5 border border-[#E2E8F0] text-right space-y-5 shadow-sm pb-7">
+                        <h3 class="text-[#1E3A8A] font-bold border-b border-slate-100 pb-2.5 text-base">שלבי ביצוע לפי סדר כרונולוגי</h3>
+                        <div class="space-y-5 mt-3">${stepsHtml}</div>
+                    </div>` : ''}
+                `;
+            }
+        } 
+        // --- מסך שגיאה אם המהלך לא נמצא ---
+        else {
+            document.getElementById('details-main').innerHTML = `
+                <div class="text-center p-10 mt-10 bg-white rounded-2xl shadow-sm border border-slate-200">
+                    <p class="text-slate-400 text-6xl mb-4">🕵️‍♂️</p>
+                    <p class="text-xl font-bold text-slate-800">המהלך לא נמצא</p>
+                    <p class="text-slate-500 mt-2">ייתכן שהקישור אינו תקין או שהמהלך הוסר.</p>
+                    <button onclick="window.location.href='index.html'" class="mt-6 bg-[#1A202C] text-white px-6 py-2 rounded-full font-semibold active:scale-[0.98]">חזרה לראשי</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
